@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Lanterns of the Glass Sea — A Book of Modern Parables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fbf8f1;
+      --bg-card: #ffffff;
+      --ink-primary: #1c2530;
+      --ink-secondary: #4a5768;
+      --ink-muted: #728091;
+
+      /* Cover & Intro: Deep Glass Sea & Warm Amber Lantern */
+      --sea-deep: #0b2239;
+      --sea-mid: #14455e;
+      --sea-glass: #2a7b88;
+      --lantern-gold: #e8a838;
+      --lantern-glow: #ffd166;
+      --terracotta: #c85a32;
+
+      /* Parable 1: Valley of Borrowed Faces (Silver Mirror & Crimson Silk) */
+      --p1-accent: #9e2a4b;
+      --p1-soft: #fdf2f5;
+      --p1-border: #e8b8c6;
+
+      /* Parable 2: Pilgrim of Unfolded Parchment (Salt Flats & Sunlit Ochre) */
+      --p2-accent: #b4691e;
+      --p2-soft: #fef7ec;
+      --p2-border: #edd0a6;
+
+      /* Parable 3: Chisel of Brass and Ash (Carrara Marble, Brass & Charcoal Ash) */
+      --p3-accent: #2f5d62;
+      --p3-soft: #eef6f6;
+      --p3-border: #b8d4d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #16202a;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.72;
+      color: var(--ink-primary);
+      background: radial-gradient(circle at top, #233547 0%, #111922 100%);
+      padding: 28px 16px 64px;
+    }
+
+    /* Floating Print Helper Bar (Hidden on Print) */
+    .print-toolbar {
+      max-width: 820px;
+      margin: 0 auto 22px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #f4efe6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+    }
+
+    .print-toolbar span strong {
+      color: var(--lantern-glow);
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, var(--lantern-gold), var(--terracotta));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(200, 90, 50, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    /* Book Container */
+    .book {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-paper);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* Cover Page */
+    .cover {
+      position: relative;
+      min-height: 980px;
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #fdfaf2;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 209, 102, 0.24) 0%, rgba(42, 123, 136, 0.18) 34%, transparent 65%),
+        linear-gradient(170deg, #081827 0%, #123a52 48%, #1c5b69 82%, #d4883a 135%);
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cover-kicker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--lantern-glow);
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .cover-title-block {
+      z-index: 1;
+      max-width: 620px;
+    }
+
+    .cover-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: #fffdf8;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      color: #ffe5a3;
+      letter-spacing: 0.02em;
+    }
+
+    .lantern-art {
+      width: 240px;
+      height: 260px;
+      z-index: 1;
+      filter: drop-shadow(0 0 28px rgba(255, 209, 102, 0.42));
+    }
+
+    .cover-footer {
+      z-index: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 242, 0.78);
+    }
+
+    /* Interior Pages */
+    .page {
+      padding: 58px 64px;
+      border-bottom: 1px solid #e7dfd0;
+      position: relative;
+    }
+
+    .page:last-child {
+      border-bottom: none;
+    }
+
+    .section-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h2.chapter-heading {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.9rem;
+      line-height: 1.28;
+      color: var(--sea-deep);
+      margin-bottom: 14px;
+    }
+
+    h3.parable-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+    }
+
+    /* Table of Contents */
+    .toc-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .toc-box {
+      background: #ffffff;
+      border: 1px solid #e5dccb;
+      border-left: 5px solid var(--sea-glass);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(11, 34, 57, 0.04);
+    }
+
+    .toc-box.part-one {
+      border-left-color: var(--terracotta);
+    }
+
+    .toc-box-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--sea-deep);
+      margin-bottom: 6px;
+    }
+
+    .toc-box-desc {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .toc-item a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #faf6ee;
+      border: 1px solid #ede4d3;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-item a:hover {
+      transform: translateX(3px);
+      border-color: var(--lantern-gold);
+    }
+
+    .toc-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .toc-item-name {
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--sea-deep);
+    }
+
+    .toc-item-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .toc-item-summary {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Prose & Drop Caps */
+    p {
+      margin-bottom: 18px;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 3.45rem;
+      line-height: 0.88;
+      padding: 6px 12px 4px 2px;
+      font-weight: 700;
+    }
+
+    .intro-page .dropcap::first-letter {
+      color: var(--sea-glass);
+    }
+
+    /* Parable Themes */
+    .parable-1 {
+      background: linear-gradient(180deg, var(--p1-soft) 0%, var(--bg-paper) 26%);
+    }
+    .parable-1 .section-eyebrow,
+    .parable-1 h3.parable-title {
+      color: var(--p1-accent);
+    }
+    .parable-1 .theme-pill {
+      background: #fae2e9;
+      color: var(--p1-accent);
+      border: 1px solid var(--p1-border);
+    }
+    .parable-1 .dropcap::first-letter {
+      color: var(--p1-accent);
+    }
+
+    .parable-2 {
+      background: linear-gradient(180deg, var(--p2-soft) 0%, var(--bg-paper) 26%);
+    }
+    .parable-2 .section-eyebrow,
+    .parable-2 h3.parable-title {
+      color: var(--p2-accent);
+    }
+    .parable-2 .theme-pill {
+      background: #fcebd2;
+      color: #8f4e0e;
+      border: 1px solid var(--p2-border);
+    }
+    .parable-2 .dropcap::first-letter {
+      color: var(--p2-accent);
+    }
+
+    .parable-3 {
+      background: linear-gradient(180deg, var(--p3-soft) 0%, var(--bg-paper) 26%);
+    }
+    .parable-3 .section-eyebrow,
+    .parable-3 h3.parable-title {
+      color: var(--p3-accent);
+    }
+    .parable-3 .theme-pill {
+      background: #d8ecee;
+      color: #1f464a;
+      border: 1px solid var(--p3-border);
+    }
+    .parable-3 .dropcap::first-letter {
+      color: var(--p3-accent);
+    }
+
+    /* Decree Quote Callout */
+    .decree-quote {
+      margin: 24px 0;
+      padding: 16px 22px;
+      border-left: 4px solid var(--p1-accent);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #3a1622;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 34px 0 6px;
+      color: var(--ink-muted);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, #d3c7b4, transparent);
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 680px) {
+      .page {
+        padding: 36px 24px;
+      }
+      .cover {
+        min-height: 760px;
+        padding: 44px 24px;
+      }
+      .toc-item-top {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .print-toolbar {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Print / Save as PDF Styles */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.65in;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        font-size: 11.5pt;
+        line-height: 1.62;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-toolbar {
+        display: none !important;
+      }
+
+      .book {
+        max-width: 100%;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .cover {
+        min-height: 9.4in;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page {
+        padding: 12px 6px;
+        border-bottom: none;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .toc-item a:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-toolbar">
+    <span><strong>Tip:</strong> Click <strong>Save as PDF</strong> (or press Ctrl+P / Cmd+P) to export this book with full colors and page breaks.</span>
+    <button class="print-btn" onclick="window.print()">Save as PDF</button>
+  </div>
+
+  <main class="book">
+
+    <!-- COVER -->
+    <section class="cover" aria-label="Book Cover">
+      <div class="cover-kicker">An Illustrated Edition</div>
+
+      <div class="cover-title-block">
+        <h1 class="cover-title">The Lanterns of the Glass Sea</h1>
+        <p class="cover-subtitle">A Book of Modern Parables</p>
+      </div>
+
+      <!-- Custom Lantern & Glass Sea SVG -->
+      <svg class="lantern-art" viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Glowing glass lantern over waves">
+        <circle cx="120" cy="112" r="76" fill="url(#glowGrad)" />
+        <!-- Hanging ring & chain -->
+        <line x1="120" y1="10" x2="120" y2="42" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="3 3" />
+        <circle cx="120" cy="46" r="6" stroke="#ffd166" stroke-width="2.5" />
+        <!-- Lantern cap -->
+        <path d="M84 68C84 56 156 56 156 68L166 78H74L84 68Z" fill="#e8a838" stroke="#fff3c4" stroke-width="1.5" />
+        <!-- Glass chamber -->
+        <rect x="82" y="78" width="76" height="92" rx="14" fill="rgba(255, 244, 198, 0.22)" stroke="#ffd166" stroke-width="2.5" />
+        <!-- Inner lantern ribs -->
+        <line x1="101" y1="82" x2="101" y2="166" stroke="rgba(255, 226, 138, 0.5)" stroke-width="1.4" />
+        <line x1="139" y1="82" x2="139" y2="166" stroke="rgba(255, 226, 138, 0.5)" stroke-width="1.4" />
+        <!-- Flame -->
+        <path d="M120 94C132 110 137 123 130 136C126 143 114 143 110 136C103 123 108 110 120 94Z" fill="#fff6cc" />
+        <path d="M120 107C126 116 128 124 124 131C121 135 119 135 116 131C112 124 114 116 120 107Z" fill="#ff9f1c" />
+        <!-- Lantern base -->
+        <path d="M76 170H164L154 182H86L76 170Z" fill="#e8a838" stroke="#fff3c4" stroke-width="1.5" />
+        <!-- Glass Sea waves -->
+        <path d="M18 206C42 196 66 216 90 206C114 196 138 216 162 206C186 196 206 212 222 205" stroke="#90e0ef" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M28 224C52 215 74 232 98 224C122 215 144 232 168 224C188 217 202 227 212 223" stroke="#ffd166" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+        <defs>
+          <radialGradient id="glowGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 112) rotate(90) scale(76)">
+            <stop stop-color="#ffd166" stop-opacity="0.75" />
+            <stop offset="1" stop-color="#ffd166" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div class="cover-footer">Fables of Attention, Memory &amp; Craft</div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <section class="page" aria-labelledby="toc-heading">
+      <div class="toc-header">
+        <span class="section-eyebrow" style="color: var(--sea-glass);">Contents</span>
+        <h2 id="toc-heading" class="chapter-heading">Table of Contents</h2>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-box-title">Introduction: The Cartography of Smoke</div>
+        <p class="toc-box-desc">An exploration of why an age drowning in instant facts still starves for ancient truths, and how the oblique mirror of allegory reveals what direct argument cannot.</p>
+      </div>
+
+      <div class="toc-box part-one">
+        <div class="toc-box-title">Part I: The Digital Self &amp; Attention</div>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a href="#parable-1">
+              <div class="toc-item-top">
+                <span class="toc-item-name">1. The Valley of Borrowed Faces</span>
+                <span class="toc-item-tag">Social Media &amp; Validation</span>
+              </div>
+              <p class="toc-item-summary">In a settlement where silver mirrors remain blank unless strangers gaze upon them, a young woman trades her true features for the shifting reflections of a passing crowd.</p>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#parable-2">
+              <div class="toc-item-top">
+                <span class="toc-item-name">2. The Pilgrim of Unfolded Parchment</span>
+                <span class="toc-item-tag">Information Overload &amp; Doomscrolling</span>
+              </div>
+              <p class="toc-item-summary">A traveler crossing the Salt Flats collects every map, rumor, and omen offered along the road until the sheer weight of paper pins him to the dust.</p>
+            </a>
+          </li>
+          <li class="toc-item">
+            <a href="#parable-3">
+              <div class="toc-item-top">
+                <span class="toc-item-name">3. The Chisel of Brass and Ash</span>
+                <span class="toc-item-tag">Artificial Intelligence &amp; Outsourcing Thought</span>
+              </div>
+              <p class="toc-item-summary">An aging master carver constructs a clockwork apprentice to strike the marble in his stead, only to discover that wisdom lives in the calluses of the hand, not the finished stone.</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="page intro-page" aria-labelledby="intro-heading">
+      <span class="section-eyebrow" style="color: var(--sea-glass);">Prologue</span>
+      <h2 id="intro-heading" class="chapter-heading">Introduction: The Cartography of Smoke</h2>
+
+      <p class="dropcap">Every age believes its maladies are unprecedented. The merchants of ancient Ur complained of debts that outlived their sons; the philosophers of Athens warned that written scrolls would rot the memory of the young. Yet there is a particular fever to our present hour: we possess more answers than any generation in human history, and less stillness in which to hear them.</p>
+
+      <p>We live inside a storm of bright fragments. We carry libraries in our pockets, summon distant voices with a fingertip, and measure the worth of our days in fleeting sparks of approval. When a malady is invisible—when it wears the disguise of convenience, progress, or connection—a direct lecture rarely cures it. The mind argues with a sermon; it raises shields against a scolding.</p>
+
+      <p>A parable works differently. It does not march toward the front gate of the intellect; it slips through the garden wall at dusk. By dressing a modern hunger in wool, stone, salt, and starlight, an allegory strips away the noise of our current vocabulary. You cannot argue with a story about a man carrying too many maps, or a village staring into empty mirrors, because the tale asks nothing of you except to watch what happens next.</p>
+
+      <p>These stories are not puzzles with single, rigid keys. They are lanterns meant to be carried into quiet rooms. Read them slowly, without the haste that governs the rest of the day, and notice which shadows lengthen across your own floor.</p>
+
+      <div class="divider">✦</div>
+    </section>
+
+    <!-- PARABLE 1 -->
+    <section id="parable-1" class="page parable-1" aria-labelledby="p1-heading">
+      <span class="section-eyebrow">Part I · Parable One</span>
+      <h3 id="p1-heading" class="parable-title">1. The Valley of Borrowed Faces</h3>
+      <div class="theme-pill">Theme: Social Media &amp; Validation</div>
+
+      <p class="dropcap">High in the slate mountains lay the Valley of Miran, where the river ran so clear that the early settlers mined silver from its bed and hammered it into looking-glasses. For generations, the mirrors of Miran were prized across the world for their honesty; a traveler could look into one and see every scar, gray hair, and quiet sorrow etched upon their brow.</p>
+
+      <p>Then came a wandering glassblower from the coast who breathed a pale, iridescent mist over the valley’s silver. Before departing, he left behind a single decree carved into the wellhead:</p>
+
+      <blockquote class="decree-quote">“From this season forward, no glass in Miran shall reflect a solitary face. Only when another’s eyes rest upon you shall your image appear.”</blockquote>
+
+      <p>At first, the villagers laughed at the novelty. In the morning, a baker would hold his pocket-glass up in the square and wait for a passing neighbor to glance his way. As the neighbor’s gaze struck the silver, the baker’s face bloomed into view—sharp, warm, and reassuring. Yet the moment the neighbor turned down an alley, the glass went cold and gray as river ice.</p>
+
+      <p>Soon, solitude became unbearable. To sit alone in one’s cottage was to become a ghost, erased from the polished surfaces of one’s own home. The people of Miran abandoned their quiet orchards and gathered perpetually in the central plaza, holding their mirrors aloft like shields, angling them toward the largest crowds.</p>
+
+      <p>A young weaver named Lyra possessed the finest loom in the valley, capable of threading wild indigo and mountain wool into tapestries that looked like captured dusk. Yet whenever she sat at her loom, her bedroom mirror hung blank and accusing on the wall. Hungry to see herself, she carried her looking-glass to the fountain where the loudest crowds assembled.</p>
+
+      <p>She noticed quickly what held the crowd’s wandering eyes. When she wore her plain work tunic, only two or three elders glanced at her, and her reflection flickered faintly like a dying candle. When she draped herself in bright crimson silk and laughed louder than the wine-merchants, twenty pairs of eyes turned toward her at once. In the silver glass, her face shone luminous and sharp.</p>
+
+      <p>Day after day, Lyra adjusted her posture, her voice, and her garments to keep the reflection bright. If she frowned, three onlookers turned away, and her left cheek vanished into mist; she learned never to frown. If she spoke of quiet things—the frost on the barley, the ache in her wrists—the crowd drifted toward a juggler, and her reflection dissolved entirely. So she learned to speak only in riddles and bright jests.</p>
+
+      <p>Years passed in the plaza. Lyra’s loom gathered dust beneath the rafters, its indigo threads brittle with age. Her crimson silks frayed at the hems, yet she dared not leave the square to mend them.</p>
+
+      <p>One autumn evening, a sudden mountain gale swept through Miran, driving the townsfolk indoors behind bolted shutters. Left alone by the fountain, Lyra huddled beneath the stone archway, clutching her silver mirror to her chest. The wind howled through the empty square. No footsteps echoed on the cobbles; no eyes turned toward the archway.</p>
+
+      <p>Trembling, Lyra raised the glass to check that she was still there. Inside the silver frame lay only the dark, rippling reflection of the storm clouds overhead. She touched her own cheek with cold fingers, startled to feel skin and bone where the glass insisted there was nothing at all.</p>
+
+      <div class="divider">◈</div>
+    </section>
+
+    <!-- PARABLE 2 -->
+    <section id="parable-2" class="page parable-2" aria-labelledby="p2-heading">
+      <span class="section-eyebrow">Part I · Parable Two</span>
+      <h3 id="p2-heading" class="parable-title">2. The Pilgrim of Unfolded Parchment</h3>
+      <div class="theme-pill">Theme: Information Overload &amp; Doomscrolling</div>
+
+      <p class="dropcap">Before setting out across the Great Salt Flats toward the White City, a pilgrim named Tomas visited the Guild of Cartographers to buy a single chart of the crossing.</p>
+
+      <p>"The Flats are wide," the master cartographer told him, unrolling a strip of oiled vellum marked with three wells and a line of cairns. "Keep the Northern Star over your left shoulder, drink at the three wells, and you will reach the city gates in nine days."</p>
+
+      <p>Tomas paid two copper coins, tucked the vellum into his belt, and stepped onto the salt.</p>
+
+      <p>At the first well, he met a caravan merchant resting in the shade of a tamarisk tree. Seeing Tomas’s small chart, the merchant shook his head with pity. "That map shows only the old road," the merchant said, pulling a thick bundle of inked linen from his saddlebag. "Last winter, sinkholes opened east of the second cairn. And bandits have been sighted near the salt ridges. Take these sketches of the wind-currents and the bandit trails—a wise traveler prepares for every turn."</p>
+
+      <p>Grateful, Tomas added the merchant’s linen sheets to his satchel.</p>
+
+      <p>Two miles further, he encountered a hermit sitting beside a pile of stones, copying feverishly onto strips of bark. "Have you heard of the mirage sickness?" the hermit called out. "Or the sudden brine-floods that rise when the moon is waning? I have recorded every rumor blown across the desert for thirty years. Take them, lest you walk blind!"</p>
+
+      <p>Tomas took the bark scrolls. By dusk, he had also traded half his dried figs to a passing courier for a ledger of weather omens, a list of poisoned springs, and a chronicle of travelers who had perished in seasons past.</p>
+
+      <p>Each morning, Tomas woke an hour earlier to spread his growing archive across the salt crust. Before taking a single step, he read the weather omens, cross-referenced the bandit sightings against the wind-currents, and checked the hermit’s bark scrolls for warnings of sinkholes. Often, two maps contradicted one another: the vellum showed a straight path, while the linen warned of shifting dunes. Unable to decide which peril was greater, Tomas spent the cool morning hours pacing in small circles, comparing inks while the sun climbed high and merciless.</p>
+
+      <p>By the fifth day, his leather satchel had split at the seams. He fashioned a wooden sled from drift-timber to drag the bundles of parchment, ledgers, and stone tablets behind him. The ropes bit deeply into his shoulders. Every gust of wind threatened to scatter a hundred pages across the white expanse, forcing him to drop to his knees and chase fluttering warnings across the blinding salt.</p>
+
+      <p>On the ninth day—the day he should have walked beneath the arches of the White City—Tomas collapsed three miles past the second well. His water skin was dry. Around him lay four hundred unfolded maps, trembling in the hot desert breeze like the wings of grounded moths.</p>
+
+      <p>Pinned beneath the weight of his sled, Tomas squinted through the heat haze toward the horizon. Far in the distance, faint but unmistakable, rose the white towers of the city—sitting squarely beneath the Northern Star, exactly where his first small strip of vellum had promised they would be.</p>
+
+      <div class="divider">◈</div>
+    </section>
+
+    <!-- PARABLE 3 -->
+    <section id="parable-3" class="page parable-3" aria-labelledby="p3-heading">
+      <span class="section-eyebrow">Part I · Parable Three</span>
+      <h3 id="p3-heading" class="parable-title">3. The Chisel of Brass and Ash</h3>
+      <div class="theme-pill">Theme: Artificial Intelligence &amp; Outsourcing Thought</div>
+
+      <p class="dropcap">In the quarry town of Carrara-on-the-Hill, no sculptor understood the hidden grain of stone like Master Gideon. He could lay his palm against a raw block of alabaster, close his eyes, and tell where the marble was soft as tallow and where a hidden vein of quartz waited to shatter an impatient blade. His statues did not merely resemble saints and kings; they seemed to breathe beneath their stone cloaks.</p>
+
+      <p>Yet as Gideon’s seventieth winter arrived, the cold settled deep into his knuckles. Each strike of the iron mallet sent a white flare of pain up his forearm, and a commission from the cathedral—twelve towering prophets for the high nave—stood barely begun in his courtyard.</p>
+
+      <p>Unwilling to surrender his name to younger rivals, Gideon locked his workshop doors for three months. He melted down bronze bells, forged gears of tempered steel, and filled glass vessels with oil and burning ash. When he threw open the doors in spring, beside the uncarved blocks stood an automaton of brass and oiled oak, its right arm jointed like a human wrist and fitted with Gideon’s finest tempered chisel.</p>
+
+      <p>Gideon had fed the machine every measurement he had ever recorded: the exact angles of human collarbones, the mathematical fall of draped linen, the golden ratios of brow and jaw. With a turn of a brass key and a whispered command, the automaton stepped forward and began to strike the stone.</p>
+
+      <p>The sound was marvelous—steady, tireless, and immune to the winter chill. Where Gideon would pause for hours to study the fall of afternoon light across a cheek, the brass arm struck forty times a minute without hesitation. Within a fortnight, the first prophet emerged from the marble, smooth as river glass and accurate to the width of a hair.</p>
+
+      <p>The town elders wept with admiration. Orders poured in from distant courts. Gideon dismissed his human apprentices and spent his afternoons seated on a velvet cushion beside the hearth, sipping warm spiced wine while the rhythmic <em>clink-clink-clink</em> echoed from the courtyard. Whenever a patron praised a statue’s serene brow or the delicate fold of a sleeve, Gideon inclined his head and accepted the laurel.</p>
+
+      <p>Seven years passed, and the brass arm carved three hundred figures without once dulling a blade.</p>
+
+      <p>One autumn morning, a bolt of lightning struck the workshop roof, igniting the barrels of oil that fed the automaton’s furnace. By the time the bucket brigade extinguished the flames, the brass figure lay melted into a blackened tangle of gears amid the wet ashes.</p>
+
+      <p>The cathedral bishop arrived the next afternoon, anxious for the twelfth and final prophet, which stood half-freed from its block in the center of the yard. "A tragedy," the bishop murmured, surveying the ruined machine. "Still, the town is blessed that the master himself remains. Take up your iron, Gideon, and finish the work."</p>
+
+      <p>Gideon walked slowly to the unfinished block. He bent down, picked up his old ash-wood mallet and a steel chisel, and stood before the pale stone.</p>
+
+      <p>He raised his hand to feel the grain of the marble, just as he had done for fifty years. His palm met the cold surface, and he waited for the familiar intuition—the quiet knowing of where the stone yielded and where it resisted. Nothing came. The marble felt foreign, dense, and mute beneath his softened skin.</p>
+
+      <p>He placed the chisel against the shoulder of the half-carved prophet and struck. The angle was wrong by half a thumb’s breadth. A sharp crack rang across the courtyard, and the entire right arm of the statue sheared away, crashing to the flagstones in a shower of white dust.</p>
+
+      <p>Gideon stood motionless in the quiet yard, staring down at his own uncalloused hands, realizing he had forgotten how to listen to the stone.</p>
+
+      <div class="divider">✦</div>
+    </section>
+
+  </main>
+</body>
+</html>
